@@ -1,4 +1,4 @@
-FROM node:24.22.3-alpine AS builder
+FROM node:26.13.1-alpine AS builder
 
 RUN npm install -g npm@12.2.3
 
@@ -12,7 +12,7 @@ COPY tsconfig.json tsconfig.docker.json ./
 COPY src ./src
 RUN npx tsc --project tsconfig.docker.json
 
-FROM node:24.22.3-alpine
+FROM node:26.13.1-alpine
 
 RUN npm install -g npm@12.2.3
 
