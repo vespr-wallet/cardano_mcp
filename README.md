@@ -368,6 +368,12 @@ npm run test:coverage  # tests with coverage report
 npm run lint         # Type-aware Oxlint, zero warnings allowed
 ```
 
+### TypeScript 7 follow-up
+
+TypeScript remains on `^6.0.3` because `ts-jest` 29.4.15 declares a `typescript >=4.3 <7` peer dependency. Retry the
+upgrade after a released `ts-jest` version accepts TypeScript 7, then verify it with `npm ci`, `npm run lint`,
+`npm run format:check`, `npx tsc --noEmit`, `npm run build`, and `npm run test:coverage`.
+
 ## License
 
 MIT
