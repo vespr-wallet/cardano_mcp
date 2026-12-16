@@ -64,10 +64,11 @@ export function logEnvDupCheck(args: {
 }
 
 function compareEnvValue(args: { plain: string | undefined; sops: string }): EnvDupResult {
-  const plain = args.plain ?? "";
-  if (plain === "" && args.sops !== "") {
+  // A plain var that is set but empty still wins over sops, so it must read as differs, not as safe to delete.
+  if (args.plain === undefined && args.sops !== "") {
     return EnvDupResult.onlyInSops;
   }
+  const plain = args.plain ?? "";
   if (args.sops === "" && plain !== "") {
     return EnvDupResult.onlyInPlain;
   }

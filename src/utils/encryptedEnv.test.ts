@@ -44,4 +44,12 @@ describe("encryptedEnv", () => {
     ]);
     expect(lines.some((line) => line.includes("fake-"))).toBe(false);
   });
+
+  it("logs a set-but-empty plain var as differs and keeps it winning over sops", () => {
+    const env: NodeJS.ProcessEnv = { EMPTY: "" };
+    const lines: string[] = [];
+    applySopsEntries({ env, entries: [["EMPTY", "fake-sops"]], log: (line) => lines.push(line) });
+    expect(env).toEqual({ EMPTY: "" });
+    expect(lines).toEqual([`env-dup-check EMPTY ${EnvDupResult.differs}`]);
+  });
 });
