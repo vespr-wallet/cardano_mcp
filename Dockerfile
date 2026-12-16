@@ -22,6 +22,13 @@ COPY package*.json .npmrc ./
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc \
     npm ci --omit=dev --ignore-scripts
 
+# sops decrypts the file named by DECRYPT_ENV_FILE at startup with SOPS_AGE_KEY (src/utils/encryptedEnv.ts). Both are
+# DigitalOcean app vars; without DECRYPT_ENV_FILE nothing is decrypted. A pinned release binary, checked by sha256.
+# ponytail: linux amd64 only, which is what App Platform runs.
+RUN wget -qO /usr/local/bin/sops https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64 \
+    && echo "e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b  /usr/local/bin/sops" | sha256sum -c - \
+    && chmod 755 /usr/local/bin/sops
+COPY env ./env
 COPY --from=builder /app/dist ./dist
 
 USER node

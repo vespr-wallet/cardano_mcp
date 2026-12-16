@@ -1,3 +1,7 @@
+import { loadEncryptedEnv } from "./utils/encryptedEnv.js";
+
+loadEncryptedEnv({ env: process.env });
+
 /**
  * Server mode type
  * - stdio: STDIO transport only (default, for Claude Desktop integration)

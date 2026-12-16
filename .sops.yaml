@@ -1,0 +1,20 @@
+# SOPS configuration: encrypted environment variable management
+# Docs: https://github.com/getsops/sops
+#
+# Encrypted env files live in env/ and end with .env, so sops uses the dotenv format
+# (keys stay readable, only values are encrypted).
+#
+# To add a team member:
+#   1. They generate a key:  age-keygen -o ~/.config/sops/age/keys.txt
+#   2. They share their PUBLIC key (age1...)
+#   3. Add the public key below under "age:"
+#   4. Run:  sops updatekeys env/prod.env
+#   5. Commit .sops.yaml + env/*.env
+
+creation_rules:
+  - path_regex: ^env/.*\.env$
+    # Recipients: 1) Alex D (MB PRO M4)  2) Vlad  3) DigitalOcean deploy (runtime, private key in the DO app env as SOPS_AGE_KEY)
+    age: >-
+      age1dkctgyzc5wmlrdfjf3vjdssgsujxp63v4f7zg7dlk2c4sdpyh3dqrasafn,
+      age1wxry4mczfm9pdsavpa56tnad5cr22kn4wyuuqrxzdqh3tu3ghunsx9c6tm,
+      age1xg7lpf9kqmhdzf9pqkwn36pdpxj0kh9sq5s02k6tqf595acc5v9sth84m2
