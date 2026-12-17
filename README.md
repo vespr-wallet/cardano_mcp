@@ -93,7 +93,7 @@ cd cardano_mcp
 VESPR_API_KEY=your-api-key docker compose up
 ```
 
-The server starts on `http://localhost:3000`. Connect via Streamable HTTP:
+The server starts on `http://localhost:3000`. `GET /version` returns the running build's commit (`{"commit":"<sha>"}`, or `"unknown"` for an image built without `.git`). Connect via Streamable HTTP:
 
 ```json
 {

@@ -66,6 +66,16 @@ describe("server", () => {
       expect(body.uptimeMs).toBe(Date.parse(body.timestamp) - Date.parse(body.startedAt));
     });
 
+    it("reports the build commit on /version", async () => {
+      await start();
+
+      const response = await server.inject({ method: "GET", url: "/version" });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.json()).toEqual({ commit: "unknown" });
+      expect(response.headers["cache-control"]).toBe("no-store");
+    });
+
     it("registers the REST tool routes and the MCP endpoint", async () => {
       await start();
 
@@ -109,9 +119,9 @@ describe("server", () => {
       expect(body.message).toMatch(/^Rate limit exceeded\. Retry in .+\.$/);
     });
 
-    it("never rate limits the health check", async () => {
+    it.each(["/health", "/version"])("never rate limits %s", async (url) => {
       for (let i = 0; i < LIMIT * 3; i++) {
-        const response = await server.inject({ method: "GET", url: "/health", headers: { "x-real-ip": "1.1.1.1" } });
+        const response = await server.inject({ method: "GET", url, headers: { "x-real-ip": "1.1.1.1" } });
         expect(response.statusCode).toBe(200);
       }
     });

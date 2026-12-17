@@ -4,7 +4,11 @@ dist
 coverage
 .env
 .DS_Store
-.git
+# Only what the Dockerfile needs to resolve the commit for GET /version.
+.git/*
+!.git/HEAD
+!.git/refs/
+!.git/packed-refs
 .gitignore
 *.md
 .omc/

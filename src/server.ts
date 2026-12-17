@@ -9,7 +9,7 @@ import { registerHttpRoutes } from "./transports/http.js";
 import { registerStreamableHttpRoutes } from "./transports/streamableHttp.js";
 import { registerHttpTools } from "./tools/index.js";
 import { createDualWindowStore } from "./middleware/rateLimit.js";
-import { VERSION } from "./version.js";
+import { readBuildCommit, VERSION } from "./version.js";
 
 let serverStartTime: number | null = null;
 
@@ -67,6 +67,14 @@ async function configureServer(server: FastifyInstance): Promise<void> {
     };
   });
 
+  // Running build's commit. Public and exempt from the rate limiter like
+  // /health; the reply is fixed for the life of the process.
+  const versionReply = { commit: readBuildCommit() };
+  server.get("/version", (_request, reply) => {
+    reply.header("Cache-Control", "no-store");
+    return versionReply;
+  });
+
   // Register HTTP tools with the registry
   registerHttpTools();
 
@@ -85,7 +93,7 @@ async function configureServer(server: FastifyInstance): Promise<void> {
     timeWindow: "1 minute",
     hook: "preValidation",
     store: createDualWindowStore(config.rateLimitPerMinute, config.rateLimitPerDay),
-    allowList: (request) => request.url === "/health",
+    allowList: (request) => request.url === "/health" || request.url === "/version",
     keyGenerator: rateLimitKeyGenerator,
     errorResponseBuilder: (_request, context) => ({
       statusCode: 429,
