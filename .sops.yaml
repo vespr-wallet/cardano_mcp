@@ -13,8 +13,8 @@
 
 creation_rules:
   - path_regex: ^env/.*\.env$
-    # Recipients: 1) Alex D (MB PRO M4)  2) Vlad  3) DigitalOcean deploy (runtime, private key in the DO app env as SOPS_AGE_KEY)
+    # Recipients: 1) Alex D (MB PRO M4)  2) Vlad  3) VESPR DigitalOcean deploy, made 2026-12-17 (runtime, private key in the DO app env as SOPS_AGE_KEY)
     age: >-
       age1dkctgyzc5wmlrdfjf3vjdssgsujxp63v4f7zg7dlk2c4sdpyh3dqrasafn,
       age1wxry4mczfm9pdsavpa56tnad5cr22kn4wyuuqrxzdqh3tu3ghunsx9c6tm,
-      age1xg7lpf9kqmhdzf9pqkwn36pdpxj0kh9sq5s02k6tqf595acc5v9sth84m2
+      age1h74vxfnuv62ay3fesscwus9w3mm2suh69f6786cll8m7hqlv4dzqwrvndk
