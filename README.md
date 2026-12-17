@@ -154,6 +154,14 @@ VESPR_API_KEY=your-key node dist/index.js
 | `RATE_LIMIT_PER_MINUTE` | No | `10` | Max requests per minute per IP (HTTP mode) |
 | `RATE_LIMIT_PER_DAY` | No | `250` | Max requests per day per IP (HTTP mode) |
 
+### Hosted deployment env (maintainers)
+
+The hosted server's values live in the sops-encrypted `env/prod.env` (recipients in `.sops.yaml`; only values are encrypted). The Docker image ships `env/` and a pinned `sops`. When `DECRYPT_ENV_FILE` is set, startup decrypts that file and fills in only variables that aren't already set, so plain platform vars still win. Without it (npx, Docker self-hosting, local runs) nothing is decrypted and `sops` never runs.
+
+- **DigitalOcean App Platform** sets two app vars: `SOPS_AGE_KEY` (the private key of the "DigitalOcean deploy" recipient, encrypted) and `DECRYPT_ENV_FILE=env/prod.env`.
+- **Edit values:** `sops edit env/prod.env` with your age key in `~/.config/sops/age/keys.txt`, then commit the file.
+- **Temporary:** each startup logs `env-dup-check <KEY> <match|differs|only-in-sops|only-in-plain>` per sops key to stderr (never values), so duplicate plain DigitalOcean vars can be deleted safely.
+
 ---
 
 ## What you can ask
