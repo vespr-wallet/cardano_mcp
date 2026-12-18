@@ -1,4 +1,4 @@
-FROM node:26.15.0-alpine AS builder
+FROM node:26.15.1-alpine AS builder
 
 RUN npm install -g npm@12.2.3
 
@@ -22,7 +22,7 @@ RUN cd /tmp/context && head="$(cat .git/HEAD 2>/dev/null)"; \
     fi; \
     printf '%s\n' "$head" > /app/dist/commit.txt
 
-FROM node:26.15.0-alpine
+FROM node:26.15.1-alpine
 
 RUN npm install -g npm@12.2.3
 
